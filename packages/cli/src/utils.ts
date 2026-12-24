@@ -174,7 +174,7 @@ export const crawl = async (options: CrawlOptions): Promise<string[]> => {
       if (stats.isFile() || stats.isSymbolicLink()) {
         crawledFiles.push(absolutePath);
       } else {
-        patterns.push(convertPathToPatternOnWin(absolutePath));
+        patterns.push(convertPathToPattern(absolutePath));
       }
     } catch (error: any) {
       if (error.code === 'ENOENT') {

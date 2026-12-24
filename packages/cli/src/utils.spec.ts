@@ -63,6 +63,28 @@ const tests: Test[] = [
     skipOnWin32: true,
   },
   {
+    test: 'should crawl folders with parentheses',
+    options: {
+      pathsToCrawl: ['/photos/soccer pics (A)/', '/photos/album (2024)'],
+    },
+    files: {
+      '/photos/soccer pics (A)/image1.jpg': true,
+      '/photos/album (2024)/image2.jpg': true,
+    },
+  },
+  {
+    test: 'should crawl folders with brackets and braces',
+    options: {
+      pathsToCrawl: ['/photos/album [a]/', '/photos/album {1,2}/'],
+      recursive: true,
+    },
+    files: {
+      '/photos/album [a]/image1.jpg': true,
+      '/photos/album [a]/sub (a)/image2.jpg': true,
+      '/photos/album {1,2}/image3.jpg': true,
+    },
+  },
+  {
     test: 'should crawl a single file',
     options: {
       pathsToCrawl: ['/photos/image.jpg'],
